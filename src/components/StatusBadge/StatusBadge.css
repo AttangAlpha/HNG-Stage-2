@@ -1,0 +1,24 @@
+.status-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  justify-self: flex-end;
+  gap: 8px;
+  border-radius: 6px;
+  padding: 12px 16px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: -0.25px;
+  width: 6.5rem;
+  /* min-width: 104px; */
+  /* width: fit-content; */
+}
+.status-badge .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.status-paid { background: rgba(51,214,159,0.06); color: #33D69F; }
+.status-paid .dot { background: #33D69F; }
+.status-pending { background: rgba(255,143,0,0.06); color: #FF8F00; }
+.status-pending .dot { background: #FF8F00; }
+.status-draft { background: rgba(55,59,83,0.06); color: #373B53; }
+.status-draft .dot { background: #373B53; }
+[data-theme="dark"] .status-draft { background: rgba(223,227,250,0.06); color: #DFE3FA; }
+[data-theme="dark"] .status-draft .dot { background: #DFE3FA; }

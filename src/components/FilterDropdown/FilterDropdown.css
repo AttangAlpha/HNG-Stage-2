@@ -1,0 +1,88 @@
+.filter-wrapper {
+  position: relative;
+}
+
+.filter-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: var(--font);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.25px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 4px 0;
+  transition: color 0.2s;
+}
+
+.filter-btn:hover {
+  color: var(--text-muted);
+}
+
+.filter-dropdown {
+  position: absolute;
+  top: calc(100% + 24px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--bg-dropdown);
+  border-radius: 8px;
+  box-shadow: var(--dropdown-shadow);
+  padding: 24px;
+  min-width: 192px;
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  animation: filterDropdownIn 0.2s ease;
+}
+
+.filter-option {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.25px;
+  color: var(--text-primary);
+  user-select: none;
+  transition: color 0.2s;
+  outline: none;
+  border: none;
+}
+
+.filter-option:hover {
+  color: var(--purple);
+}
+
+.filter-checkbox {
+  width: 16px;
+  height: 16px;
+  background: var(--filter-border);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  outline: none;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.filter-checkbox.checked {
+  background: var(--purple);
+  border-color: var(--purple);
+}
+
+@media (max-width: 600px) {
+  .filter-label {
+    display: none;
+  }
+
+  .filter-label-short {
+    display: inline !important;
+  }
+}

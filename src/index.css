@@ -1,0 +1,353 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  /* border: 1px solid black; */
+}
+
+:root {
+  --purple: #7C5DFA;
+  --purple-hover: #9277FF;
+  --red: #EC5757;
+  --red-hover: #FF9797;
+  --orange: #FF8F00;
+  --green: #33D69F;
+  --font: 'League Spartan', sans-serif;
+  --bg: #F8F8FB;
+  --bg-form: #FFFFFF;
+  --bg-card: #FFFFFF;
+  --bg-input: #FFFFFF;
+  --border: #DFE3FA;
+  --filter-border: #DFE3FA;
+  --text-primary: #0C0E16;
+  --text-secondary: #888EB0;
+  --text-label: #7E88C3;
+  --text-muted: #888EB0;
+  --shadow: 1px 3px 10px rgba(72, 84, 159, 0.1);
+  --overlay: rgba(0, 0, 0, 0.5);
+  --bg-total: #373B53;
+  --text-total: #FFFFFF;
+  --btn-edit-bg: #F9FAFE;
+  --btn-edit-color: #7E88C3;
+  --btn-edit-hover: #DFE3FA;
+  --btn-draft-bg: #373B53;
+  --btn-draft-color: #888EB0;
+  --btn-draft-hover: #0C0E16;
+  --btn-add-bg: #F9FAFE;
+  --btn-add-color: #7E88C3;
+  --btn-add-hover: #DFE3FA;
+  --bg-sidebar: #373B53;
+  --bg-dropdown: #FFFFFF;
+  --dropdown-shadow: 0 10px 20px rgba(72, 84, 159, 0.2);
+  --dropdown-divider: #DFE3FA;
+  --dropdown-hover: #F9FAFE;
+  --scrollbar: #DFE3FA;
+}
+
+[data-theme="dark"] {
+  --bg: #141625;
+  --bg-form: #141625;
+  --bg-card: #1E2139;
+  --bg-input: #252945;
+  --border: #252945;
+  --filter-border: #141625;
+  --text-primary: #FFFFFF;
+  --text-secondary: #DFE3FA;
+  --text-label: #DFE3FA;
+  --text-muted: #888EB0;
+  --shadow: 0 10px 20px rgba(0, 0, 0, 0.25);
+  --overlay: rgba(0, 0, 0, 0.7);
+  --bg-total: #0C0E16;
+  --btn-edit-bg: #252945;
+  --btn-edit-color: #DFE3FA;
+  --btn-edit-hover: #0C0E16;
+  --btn-draft-bg: #373B53;
+  --btn-draft-color: #DFE3FA;
+  --btn-draft-hover: #0C0E16;
+  --btn-add-bg: #252945;
+  --btn-add-color: #DFE3FA;
+  --btn-add-hover: #0C0E16;
+  --bg-sidebar: #1E2139;
+  --bg-dropdown: #252945;
+  --dropdown-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+  --dropdown-divider: #1E2139;
+  --dropdown-hover: #1E2139;
+  --scrollbar: #252945;
+}
+
+html {
+  font-size: 16px;
+  scrollbar-gutter: stable;
+  overflow-y: scroll;
+}
+
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text-primary);
+  min-height: 100vh;
+  transition: background 0.3s, color 0.3s;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar);
+  border-radius: 4px;
+}
+
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+  max-width: 950px;
+  margin: auto;
+}
+
+.main-content {
+  margin-left: 103px;
+  flex: 1;
+  padding: 72px 48px;
+  max-width: calc(100% - 103px);
+}
+
+.btn {
+  border: none;
+  border-radius: 24px;
+  padding: 16px 24px;
+  font-family: var(--font);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.25px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+  white-space: nowrap;
+}
+
+.btn-mark-paid {
+  background: var(--purple);
+  color: #FFFFFF;
+}
+
+.btn-mark-paid:hover {
+  background: var(--purple-hover);
+}
+
+.btn-edit {
+  background: var(--btn-edit-bg);
+  color: var(--btn-edit-color);
+}
+
+.btn-edit:hover {
+  background: var(--btn-edit-hover);
+}
+
+.btn-save-draft {
+  background: var(--btn-draft-bg);
+  color: var(--btn-draft-color);
+}
+
+.btn-save-draft:hover {
+  background: var(--btn-draft-hover);
+}
+
+.btn-delete {
+  background: var(--red);
+  color: #FFFFFF;
+}
+
+.btn-delete:hover {
+  background: var(--red-hover);
+}
+
+.btn-save {
+  background: var(--purple);
+  color: #FFFFFF;
+}
+
+.btn-save:hover {
+  background: var(--purple-hover);
+}
+
+.btn-cancel {
+  background: var(--btn-edit-bg);
+  color: var(--btn-edit-color);
+}
+
+.btn-cancel:hover {
+  background: var(--btn-edit-hover);
+}
+
+.btn-discard {
+  background: none;
+  border: none;
+  font-family: var(--font);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.25px;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 16px 24px;
+  border-radius: 24px;
+  transition: color 0.2s;
+}
+
+.btn-discard:hover {
+  color: var(--text-secondary);
+}
+
+.form-group {
+  margin-bottom: 24px;
+}
+
+.form-group label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  /* font-weight: 500; */
+  color: var(--text-label);
+  margin-bottom: 10px;
+  letter-spacing: -0.1px;
+}
+
+.form-group label .error-msg {
+  color: var(--red);
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.form-input {
+  width: 100%;
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 16px 20px;
+  font-family: var(--font);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.25px;
+  color: var(--text-primary);
+  outline: none;
+  transition: border-color 0.2s;
+  -webkit-appearance: none;
+  appearance: none;
+  caret-color: var(--purple);
+}
+
+.form-input::placeholder {
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.form-input:hover:not(:focus):not(.error) {
+  border-color: var(--purple);
+}
+
+.form-input:focus {
+  border-color: var(--purple);
+}
+
+.form-input.error {
+  border-color: var(--red);
+}
+
+.form-row {
+  display: grid;
+  gap: 24px;
+}
+
+.form-row-2 {
+  grid-template-columns: 1fr 1fr;
+}
+
+.form-row-3 {
+  grid-template-columns: 1fr 1fr 1fr;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes filterDropdownIn {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+@media (max-width: 900px) {
+  .main-content {
+    margin-left: 72px;
+    max-width: calc(100% - 72px);
+    padding: 48px 32px;
+  }
+
+  .form-row-3 {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .main-content {
+    max-width: 100%;
+    margin: 72px auto 0;
+    /* padding: 32px 24px 120px; */
+  }
+
+  .form-row-2,
+  .form-row-3 {
+    grid-template-columns: 1fr;
+  }
+
+
+  .main-content {
+    width: 100%
+  }
+}
+
+@media (max-width: 600px) {
+  .main-content {
+    margin-left: 0;
+    margin-top: 72px;
+    max-width: 100%;
+    padding: 32px 24px 120px;
+  }
+
+  .form-row-2,
+  .form-row-3 {
+    grid-template-columns: 1fr;
+  }
+}
