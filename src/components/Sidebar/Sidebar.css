@@ -38,9 +38,10 @@
   border-radius: 20px 0 0 0;
 }
 
-.sidebar-logo svg {
+.sidebar-logo img {
   position: relative;
   z-index: 1;
+  width: 40px;
 }
 
 .sidebar-bottom {
@@ -93,6 +94,10 @@
     width: 72px;
     height: 72px;
   }
+
+  .sidebar-logo img {
+    width: 30px;
+  }
 }
 
 @media (max-width: 768px) {
@@ -110,7 +115,6 @@
   .sidebar-logo {
     width: 72px;
     height: 72px;
-    border-radius: 0;
     flex-shrink: 0;
   }
 
@@ -127,4 +131,3 @@
     margin-left: 0;
   }
 }
-
